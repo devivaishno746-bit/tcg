@@ -1,36 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# TGH
 
-## Getting Started
+TGH displays card rows from a Google Sheet in a searchable, sortable catalog.
+The sheet is read on the server with a Google service account; its credentials are
+never sent to the browser.
 
-First, run the development server:
+## Connect a Google Sheet
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+1. In Google Cloud, create a service account and enable the **Google Sheets API**.
+2. Create a JSON key for the service account.
+3. Copy `.env.example` to `.env`. Set `GOOGLE_SHEETS_SPREADSHEET_ID` to the ID
+   in the spreadsheet URL (the text between `/d/` and `/edit`), and set
+   `GOOGLE_SHEETS_SHEET_NAME` to the tab containing the catalog (defaults to
+   `Items`). Set `GOOGLE_SERVICE_ACCOUNT_EMAIL` and
+   `GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY` from the downloaded service-account JSON
+   key. Store the private key as a quoted value with `\n` between key lines.
+4. Share your spreadsheet with the service-account email as a **Viewer**.
+5. Restart the dev server. Next.js loads the values from `.env` automatically.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Keep `.env` and the downloaded service-account key private. `.env` is
+git-ignored; `.env.example` contains placeholders only.
 
 ## Deploy on Vercel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Do not upload `.env` or commit it to Git. In Vercel, open the project
+**Settings → Environment Variables** and add these server-side variables:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `GOOGLE_SHEETS_SPREADSHEET_ID` — the spreadsheet ID
+- `GOOGLE_SHEETS_SHEET_NAME` — the sheet tab (optional; defaults to `Items`)
+- `GOOGLE_SERVICE_ACCOUNT_EMAIL` — the service-account email
+- `GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY` — the private key, including its
+  `-----BEGIN PRIVATE KEY-----` and `-----END PRIVATE KEY-----` lines
+
+Select each environment where the catalog should work (Production, Preview,
+and/or Development). Paste the private key with its line breaks; if the
+dashboard requires a single line, use literal `\n` between key lines. Save the
+variables and redeploy. None of these variables should use the `NEXT_PUBLIC_`
+prefix.
+
+The sheet must have a header row containing **Name**, **Clover ID**, **Price**,
+**Product Code**, and **SKU**. **Alternate Name**, **Description**, **Quantity**,
+and **Hidden?** are also read when present. Rows without a name and rows marked
+hidden (`TRUE`, `yes`, `1`, or `y`) or with a blank SKU are not shown. The numeric
+prefix of each SKU (for example, `727333` from `727333-Normal`) is used to load
+the card image from TCGplayer; the full SKU is not shown in the catalog. Blank
+prices or quantities are allowed. Price values may be formatted as currency.
+
+## Run locally
+
+```bash
+npm install
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000).
