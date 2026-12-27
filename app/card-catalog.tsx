@@ -54,7 +54,6 @@ export default function CardCatalog({ cards }: { cards: CardRecord[] }) {
   }, [cards, finishFilter, query, sortOrder]);
 
   const foilCount = cards.filter((card) => card.finish === "Foil").length;
-  const collectionValue = cards.reduce((total, card) => total + (card.price ?? 0), 0);
 
   return (
     <main className="catalog-shell">
@@ -78,10 +77,6 @@ export default function CardCatalog({ cards }: { cards: CardRecord[] }) {
             <CardsIcon />
             <span>Card catalog</span>
             <span className="nav-count">{cards.length}</span>
-          </a>
-          <a className="nav-item" href="#price-summary">
-            <ChartIcon />
-            <span>Price summary</span>
           </a>
         </nav>
 
@@ -131,11 +126,6 @@ export default function CardCatalog({ cards }: { cards: CardRecord[] }) {
               <div className="stat-heading"><span>CARDS IN CATALOG</span><span className="stat-icon mint"><CardsIcon /></span></div>
               <div className="stat-value">{cards.length}<span className="stat-unit"> cards</span></div>
               <div className="stat-caption">Across your spreadsheet</div>
-            </article>
-            <article className="stat-card" id="price-summary">
-              <div className="stat-heading"><span>LISTED VALUE</span><span className="stat-icon lilac"><ChartIcon /></span></div>
-              <div className="stat-value">{money.format(collectionValue)}</div>
-              <div className="stat-caption">Sum of listed card prices</div>
             </article>
             <article className="stat-card">
               <div className="stat-heading"><span>FOIL FINISHES</span><span className="stat-icon peach">✦</span></div>
@@ -212,7 +202,6 @@ export default function CardCatalog({ cards }: { cards: CardRecord[] }) {
                       )}
                       <div className="card-footer">
                         <span title={`Clover ID ${card.cloverId}`}>ID <strong>{card.cloverId || "—"}</strong></span>
-                        <span title={`Product code ${card.productCode}`}>Code <strong>{card.productCode || "—"}</strong></span>
                         <span title="Quantity">Qty <strong>{card.quantity ?? "—"}</strong></span>
                       </div>
                     </div>
@@ -283,10 +272,6 @@ function GridIcon() {
 
 function CardsIcon() {
   return <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="3" width="10.5" height="13" rx="2" /><path d="M3.5 6.5v9a2 2 0 0 0 2 2h7" /><path d="M8.5 7h4.5M8.5 10h4.5" /></svg>;
-}
-
-function ChartIcon() {
-  return <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 16.5h14" /><path d="m4.5 13 3.3-3.5 2.7 2 5-6" /><path d="M12.5 5.5h3v3" /></svg>;
 }
 
 function SearchIcon() {
