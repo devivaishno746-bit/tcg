@@ -123,6 +123,8 @@ const ui = {
     "block h-auto w-auto max-h-[198px] max-w-[calc(100%-20px)] rounded-[5px] object-contain object-center shadow-md transition-transform duration-300 hover:scale-[1.02] max-[720px]:max-h-[170px] max-[440px]:max-h-[calc(100%-16px)]",
   fallbackImage:
     "flex aspect-[200/279] max-h-[194px] w-[min(150px,calc(100%-22px))] flex-col items-center justify-center gap-[7px] rounded-[7px] border border-dashed border-[#d4dfd6] bg-gradient-to-br from-[#f8faf8] to-[#eaf0eb] text-[#718076] max-[720px]:max-h-[166px] max-[440px]:max-h-[calc(100%-16px)] max-[440px]:w-[82%]",
+  imageSkeleton:
+    "absolute aspect-[200/279] max-h-[194px] w-[min(150px,calc(100%-22px))] animate-pulse rounded-[7px] border border-[#e4eae5] bg-gradient-to-br from-[#f8faf8] to-[#eaf0eb] motion-reduce:animate-none max-[720px]:max-h-[166px] max-[440px]:max-h-[calc(100%-16px)] max-[440px]:w-[82%]",
   finish:
     "absolute right-4 top-4 z-[2] rounded-full border border-[#e0e8e0]/90 bg-white/95 px-2 py-[5px] text-[9px] font-semibold text-[#53665a] shadow-sm backdrop-blur max-[720px]:right-[14px] max-[720px]:top-[14px] max-[440px]:right-[5px] max-[440px]:top-3 max-[440px]:px-1.5 max-[440px]:py-1 max-[440px]:text-[8px]",
   foilFinish: "border-[#e6dcef] bg-[#fcf9ff] text-[#765d91]",
@@ -302,7 +304,6 @@ export default function CardCatalog({ cards }: { cards: CardRecord[] }) {
             <strong className={ui.crumbCurrent}>Card catalog</strong>
           </div>
           <div className={ui.topbarRight}>
-            <span className={ui.badge}><CloudDoneRounded className="size-[15px] text-[#578564] max-[440px]:size-[14px]" aria-hidden="true" /> Google Sheets</span>
             <span className={ui.avatar} aria-hidden="true">S</span>
           </div>
         </header>
@@ -447,20 +448,28 @@ function CardProductImage({
   eager: boolean;
 }) {
   const [unavailable, setUnavailable] = useState(false);
+  const [imageLoading, setImageLoading] = useState(Boolean(productId));
 
   return (
     <div className={ui.imageFrame}>
       {productId && !unavailable ? (
-        <Image
-          className={ui.productImage}
-          src={`https://tcgplayer-cdn.tcgplayer.com/product/${productId}_200w.jpg`}
-          alt={`${name} card`}
-          width={200}
-          height={279}
-          loading={eager ? "eager" : "lazy"}
-          unoptimized
-          onError={() => setUnavailable(true)}
-        />
+        <>
+          {imageLoading && <div className={ui.imageSkeleton} aria-hidden="true" />}
+          <Image
+            className={ui.productImage}
+            src={`https://tcgplayer-cdn.tcgplayer.com/product/${productId}_200w.jpg`}
+            alt={`${name} card`}
+            width={200}
+            height={279}
+            loading={eager ? "eager" : "lazy"}
+            unoptimized
+            onLoad={() => setImageLoading(false)}
+            onError={() => {
+              setImageLoading(false);
+              setUnavailable(true);
+            }}
+          />
+        </>
       ) : (
         <div className={ui.fallbackImage} role="img" aria-label={`${name} image unavailable`}>
           <span aria-hidden="true">{symbol}</span>
