@@ -39,16 +39,16 @@ async function CatalogData() {
 
   if (!result.ok) {
     return (
-      <main className="connection-error">
-        <div className="connection-error-card">
-          <span className="connection-error-mark" aria-hidden="true">!</span>
-          <p className="eyebrow">GOOGLE SHEETS CONNECTION</p>
-          <h1>We couldn&apos;t load your catalog.</h1>
-          <p className="connection-error-message">{result.errorMessage}</p>
-          <p className="connection-error-help">
-            Setup steps are in <code>README.md</code>. Your service-account credentials stay on the server.
+      <main className="grid min-h-screen place-items-center p-6">
+        <div className="w-full max-w-[470px] rounded-2xl border border-[#e4eae5] bg-white p-[26px] shadow-lg">
+          <span className="mb-[17px] grid size-9 place-items-center rounded-[10px] border border-[#f0e2d0] bg-[#fbf3e8] font-bold text-[#9c6a2e]" aria-hidden="true">!</span>
+          <p className="mb-2 flex items-center gap-[7px] text-[9px] font-bold tracking-[1.1px] text-[#718477]">GOOGLE SHEETS CONNECTION</p>
+          <h1 className="mt-[9px] text-[25px] font-semibold tracking-[-1px] text-[#233129]">We couldn&apos;t load your catalog.</h1>
+          <p className="mt-[11px] text-xs leading-[1.65] text-[#748078]">{result.errorMessage}</p>
+          <p className="mt-[11px] text-xs leading-[1.65] text-[#748078]">
+            Setup steps are in <code className="font-mono text-[11px] text-[#526a57]">README.md</code>. Your service-account credentials stay on the server.
           </p>
-          <Link className="connection-retry" href="/">Try again</Link>
+          <Link className="mt-[18px] inline-flex min-h-9 items-center rounded-lg bg-[#35684b] px-[13px] text-[11px] font-semibold text-white no-underline transition hover:bg-[#28523a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5b9169]" href="/">Try again</Link>
         </div>
       </main>
     );
@@ -59,8 +59,8 @@ async function CatalogData() {
 
 function CatalogLoading() {
   return (
-    <main className="connection-error" aria-live="polite">
-      <p className="connection-error-message">Loading your card catalog from Google Sheets…</p>
+    <main className="grid min-h-screen place-items-center p-6" aria-live="polite">
+      <p className="text-sm text-[#748078]">Loading your card catalog from Google Sheets…</p>
     </main>
   );
 }
