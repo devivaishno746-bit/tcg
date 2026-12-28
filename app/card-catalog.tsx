@@ -307,6 +307,7 @@ export default function CardCatalog({ cards }: { cards: CardRecord[] }) {
           </div>
         </header>
 
+  
         <div className={ui.content}>
           <section className={ui.intro} data-reveal="intro" id="overview">
             <div>
