@@ -112,9 +112,8 @@ function CatalogLoading() {
             <div className="h-5 w-28 animate-pulse rounded bg-[#e9efea] motion-reduce:animate-none" />
             <div className="mt-2 h-3 w-56 max-w-full animate-pulse rounded bg-[#edf2ed] motion-reduce:animate-none" />
 
-            <div className="my-[17px] flex items-center justify-between gap-3 max-[720px]:flex-col max-[720px]:items-start max-[720px]:gap-[9px]">
-              <div className="h-8 w-52 animate-pulse rounded-lg bg-[#edf2ed] motion-reduce:animate-none" />
-              <div className="flex w-full max-w-[320px] items-center gap-3">
+            <div className="my-[17px] flex items-center justify-end gap-3 max-[720px]:flex-col max-[720px]:items-start max-[720px]:gap-[9px]">
+              <div className="flex w-full max-w-[320px] items-center justify-end gap-3">
                 <div className="h-9 flex-1 animate-pulse rounded-[9px] bg-white motion-reduce:animate-none" />
                 <div className="h-8 w-20 animate-pulse rounded bg-[#edf2ed] motion-reduce:animate-none" />
               </div>

@@ -133,6 +133,9 @@ function mapRows(values: unknown[][]): CardRecord[] {
     productCode: findColumn("Product Code", true),
     sku: findColumn("SKU", true),
     quantity: findColumn("Quantity"),
+    category: findColumn("Categories") === -1
+      ? findColumn("Category")
+      : findColumn("Categories"),
     hidden: findColumn("Hidden?"),
   };
   const cell = (row: unknown[], index: number): string =>
@@ -153,6 +156,7 @@ function mapRows(values: unknown[][]): CardRecord[] {
       productCode: cell(row, columns.productCode),
       skuNumber: productIdFromSku(sku),
       quantity: parseQuantity(cell(row, columns.quantity), index + 2),
+      category: cell(row, columns.category),
       finish: finishFromSku(sku),
       artwork: artworkStyles[index % artworkStyles.length],
       symbol: artworkSymbols[index % artworkSymbols.length],

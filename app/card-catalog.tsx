@@ -11,8 +11,6 @@ import SearchRounded from "@mui/icons-material/SearchRounded";
 import SpaceDashboardRounded from "@mui/icons-material/SpaceDashboardRounded";
 import type { CardRecord } from "./catalog-types";
 
-type FinishFilter = "All cards" | "Normal" | "Foil";
-
 gsap.registerPlugin(ScrollTrigger);
 
 const money = new Intl.NumberFormat("en-US", {
@@ -97,12 +95,12 @@ const ui = {
   sectionDescription: "mt-1 text-[11px] text-[#748078]",
   toolbar:
     "my-[17px] flex items-center justify-between gap-3 max-[720px]:mb-3 max-[720px]:mt-[14px] max-[720px]:flex-col max-[720px]:items-start max-[720px]:gap-[9px]",
-  filters: "flex items-center gap-1",
-  filter:
-    "inline-flex min-h-[33px] items-center gap-[7px] rounded-lg border border-transparent px-2.5 text-[10px] font-medium text-[#647269] transition-colors hover:bg-white hover:text-[#28523a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5b9169] max-[440px]:min-h-[31px] max-[440px]:gap-[5px] max-[440px]:px-2 max-[440px]:text-[9px]",
-  selectedFilter:
+  categoryFilters: "flex flex-wrap items-center gap-1.5",
+  categoryFilter:
+    "inline-flex min-h-[33px] items-center gap-[6px] rounded-lg border border-transparent px-2.5 text-[10px] font-medium text-[#647269] transition-colors hover:bg-white hover:text-[#28523a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5b9169] max-[440px]:min-h-[31px] max-[440px]:px-2 max-[440px]:text-[9px]",
+  selectedCategory:
     "border-[#e4eae5] bg-white font-semibold text-[#28523a] shadow-sm",
-  filterCount: "text-[9px] tabular-nums text-[#89968d]",
+  categoryCount: "text-[9px] tabular-nums text-[#89968d]",
   toolbarActions:
     "flex items-center gap-3 max-[720px]:w-full max-[720px]:justify-between max-[720px]:gap-2",
   search:
@@ -165,19 +163,25 @@ function comparePrice(a: CardRecord, b: CardRecord, direction: 1 | -1) {
 
 export default function CardCatalog({ cards }: { cards: CardRecord[] }) {
   const [query, setQuery] = useState("");
-  const [finishFilter, setFinishFilter] = useState<FinishFilter>("All cards");
+  const [categoryFilter, setCategoryFilter] = useState("All categories");
   const [sortOrder, setSortOrder] = useState("featured");
   const catalogRef = useRef<HTMLElement>(null);
+
+  const categories = useMemo(
+    () => [...new Set(cards.map((card) => card.category).filter(Boolean))],
+    [cards],
+  );
 
   const visibleCards = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();
     const filtered = cards.filter((card) => {
-      const matchesFinish =
-        finishFilter === "All cards" || card.finish === finishFilter;
+      const matchesCategory =
+        categoryFilter === "All categories" || card.category === categoryFilter;
       const searchableText = [
         card.name,
         card.alternateName,
         card.description,
+        card.category,
         card.cloverId,
         card.productCode,
         card.skuNumber ?? "",
@@ -185,7 +189,7 @@ export default function CardCatalog({ cards }: { cards: CardRecord[] }) {
         .join(" ")
         .toLowerCase();
 
-      return matchesFinish && searchableText.includes(normalizedQuery);
+      return matchesCategory && searchableText.includes(normalizedQuery);
     });
 
     if (sortOrder === "price-low") {
@@ -198,7 +202,7 @@ export default function CardCatalog({ cards }: { cards: CardRecord[] }) {
       return [...filtered].sort((a, b) => a.name.localeCompare(b.name));
     }
     return filtered;
-  }, [cards, finishFilter, query, sortOrder]);
+  }, [cards, categoryFilter, query, sortOrder]);
 
   const foilCount = cards.filter((card) => card.finish === "Foil").length;
 
@@ -346,18 +350,25 @@ export default function CardCatalog({ cards }: { cards: CardRecord[] }) {
             </div>
 
             <div className={ui.toolbar}>
-              <div className={ui.filters} role="group" aria-label="Filter by finish">
-                {(["All cards", "Normal", "Foil"] as const).map((filter) => (
-                  <button
-                    className={`${ui.filter} ${finishFilter === filter ? ui.selectedFilter : ""}`}
-                    key={filter}
-                    onClick={() => setFinishFilter(filter)}
-                    aria-pressed={finishFilter === filter}
-                  >
-                    {filter}
-                    <span className={ui.filterCount}>{filter === "All cards" ? cards.length : cards.filter((card) => card.finish === filter).length}</span>
-                  </button>
-                ))}
+              <div className={ui.categoryFilters} role="group" aria-label="Filter by category">
+                {["All categories", ...categories].map((category) => {
+                  const count =
+                    category === "All categories"
+                      ? cards.length
+                      : cards.filter((card) => card.category === category).length;
+
+                  return (
+                    <button
+                      className={`${ui.categoryFilter} ${categoryFilter === category ? ui.selectedCategory : ""}`}
+                      key={category}
+                      onClick={() => setCategoryFilter(category)}
+                      aria-pressed={categoryFilter === category}
+                    >
+                      {category}
+                      <span className={ui.categoryCount}>{count}</span>
+                    </button>
+                  );
+                })}
               </div>
               <div className={ui.toolbarActions}>
                 <label className={ui.search}>
@@ -418,8 +429,16 @@ export default function CardCatalog({ cards }: { cards: CardRecord[] }) {
               <div className={ui.empty}>
                 <span className="text-[26px] text-[#75937b]">⌕</span>
                 <h3 className={ui.emptyTitle}>No cards found</h3>
-                <p className={ui.emptyDescription}>Try a different search or finish filter.</p>
-                <button className={ui.clearButton} onClick={() => { setQuery(""); setFinishFilter("All cards"); }}>Clear filters</button>
+                <p className={ui.emptyDescription}>Try a different search.</p>
+                <button
+                  className={ui.clearButton}
+                  onClick={() => {
+                    setQuery("");
+                    setCategoryFilter("All categories");
+                  }}
+                >
+                  Clear filters
+                </button>
               </div>
             )}
             <footer className={ui.footer}>

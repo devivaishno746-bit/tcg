@@ -39,7 +39,8 @@ prefix.
 
 The sheet must have a header row containing **Name**, **Clover ID**, **Price**,
 **Product Code**, and **SKU**. **Alternate Name**, **Description**, **Quantity**,
-and **Hidden?** are also read when present. Rows without a name and rows marked
+**Categories** (or **Category**), and **Hidden?** are also read when present.
+Category values appear as filter buttons in the catalog. Rows without a name and rows marked
 hidden (`TRUE`, `yes`, `1`, or `y`) or with a blank SKU are not shown. The numeric
 prefix of each SKU (for example, `727333` from `727333-Normal`) is used to load
 the card image from TCGplayer; the full SKU is not shown in the catalog. Blank

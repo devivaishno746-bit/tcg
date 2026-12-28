@@ -8,6 +8,7 @@ export type CardRecord = {
   productCode: string;
   skuNumber: string | null;
   quantity: number | null;
+  category: string;
   finish: "Normal" | "Foil" | "Other";
   artwork: string;
   symbol: string;
