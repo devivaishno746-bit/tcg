@@ -1,4 +1,40 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect x="0.5" y="0.5" width="31" height="31" rx="9" fill="#edf5ef" stroke="#dbe8de"/>
-  <path fill="#35684b" d="M21 25H9a2 2 0 0 1-2-2V8a1 1 0 0 0-2 0v15a4 4 0 0 0 4 4h12a1 1 0 0 0 0-2M24 2H12a4 4 0 0 0-4 4v15a4 4 0 0 0 4 4h12a4 4 0 0 0 4-4V6a4 4 0 0 0-4-4m0 12-3-1.8-3 1.8V5h6z" transform="translate(-2 -1) scale(.96)"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="front-card" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#101542"/>
+      <stop offset=".52" stop-color="#263d9b"/>
+      <stop offset="1" stop-color="#0878b5"/>
+    </linearGradient>
+    <linearGradient id="red-stripe" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#a10f28"/>
+      <stop offset="1" stop-color="#ed1c2e"/>
+    </linearGradient>
+    <clipPath id="rear-clip">
+      <rect x="258" y="48" width="222" height="405" rx="29"/>
+    </clipPath>
+    <clipPath id="front-clip">
+      <rect x="42" y="72" width="250" height="378" rx="27"/>
+    </clipPath>
+  </defs>
+
+  <rect width="512" height="512" fill="#000"/>
+
+  <g transform="rotate(27 369 251)">
+    <rect x="258" y="48" width="222" height="405" rx="29" fill="#f5f5f5" stroke="#073c7c" stroke-width="10"/>
+    <g clip-path="url(#rear-clip)">
+      <path fill="url(#red-stripe)" d="M253 52h234v53H253zm0 106h234v53H253zm0 106h234v53H253zm0 106h234v53H253z"/>
+      <path fill="#172557" d="M258 58h112v134H258z"/>
+      <path fill="#020711" stroke="#063b79" stroke-width="8" d="m369 109 20 34 39 13-39 14-20 35-20-35-39-14 39-13z"/>
+    </g>
+  </g>
+
+  <rect x="42" y="72" width="250" height="378" rx="27" fill="url(#front-card)" stroke="#073c7c" stroke-width="10"/>
+  <g clip-path="url(#front-clip)">
+    <path fill="url(#red-stripe)" d="M170 300c44-21 77-17 127 4v49c-45-20-80-25-127-4zm0 106c44-21 77-17 127 4v49c-45-20-80-25-127-4z"/>
+    <path fill="#f4f4f4" d="M171 251c42-19 79-19 126 2v50c-47-21-84-21-127-3zm0 102c47-21 82-16 127 4v53c-50-21-83-24-127-4z"/>
+    <path fill="#fafafa" opacity=".8" d="m120 72 22 17 26-6-15 22 7 28-23-15-26 8 9-25-15-21 27 1zM42 145l18 11 22-6-13 18 6 22-19-12-21 7 7-21-13-17 22 1zM44 344l18 11 22-6-13 18 6 22-19-12-21 7 7-21-13-17 22 1zM111 418l17 10 21-5-12 17 5 20-18-11-20 6 7-20-13-16 21 1z"/>
+  </g>
+
+  <circle cx="166" cy="258" r="81" fill="#02050b" stroke="#063d7d" stroke-width="10"/>
+  <path fill="#fff" stroke="#153a70" stroke-width="8" stroke-linejoin="round" d="m166 184 23 48 53 8-38 37 9 53-47-25-47 25 9-53-38-37 53-8z"/>
 </svg>

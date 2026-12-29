@@ -41,7 +41,7 @@ This report lists the text sizes currently defined by the interface, including r
 | Search and sort | Sort selection | 10px | 9px at 440px and below | 400 | Default | 0 |
 | Card | Finish badge | 9px | 8px at 440px and below | 600 | Default | 0 |
 | Card | Card name | 11px | 10px at 441–720px; 11px at 440px and below | 600 | 1.45 | -0.12px |
-| Card | Price | 34px | Same size at all widths | 700 | Default | -0.2px |
+| Card | Price | 30px | Same size at all widths | 700 | Default | -0.2px |
 | Card | Description / alternate name | 9px | 8px at 440px and below | 400 | 1.45 | 0 |
 | Card | Footer labels and values | 9px | 8px at 720px and below | 400; values 500 | Default | 0 |
 | Card | ID and quantity values | 9px, Geist Mono | 8px at 720px and below | 500 | Default | 0 |
@@ -61,7 +61,7 @@ This report lists the text sizes currently defined by the interface, including r
 
 ## Complete Size Scale
 
-The interface uses these text sizes: 8px, 9px, 10px, 11px, 12px, 14px, 15px, 16px, 17px, 18px, 21px, 24px, 25px, 26px, 30px, and 34px. The responsive main heading uses `clamp(29px, 3.1vw, 37px)` above 440px; its size is therefore fluid, bounded from 29px to 37px, and set to 30px at 440px and below.
+The interface uses these text sizes: 8px, 9px, 10px, 11px, 12px, 14px, 15px, 16px, 17px, 18px, 21px, 24px, 25px, 26px, and 30px. The responsive main heading uses `clamp(29px, 3.1vw, 37px)` above 440px; its size is therefore fluid, bounded from 29px to 37px, and set to 30px at 440px and below.
 
 ## Literal Text And Exact Sizes
 
@@ -110,7 +110,7 @@ Use this index when matching the text in the design to its font size. Dynamic va
 - `Image unavailable`: 11px. The card symbol in the image fallback inherits 14px.
 - Finish label (`Foil` or the supplied finish): 9px, semibold; 8px at 440px and below.
 - Dynamic card name: 11px, semibold; 10px from 441px through 720px; 11px at 440px and below.
-- Dynamic price, including `—` when missing: 34px, bold at every width.
+- Dynamic price, including `—` when missing: 30px, bold at every width.
 - Alternate name or card description: 9px; 8px at 440px and below.
 - `ID`, `Qty`, and their dynamic values: 9px; 8px at 720px and below. Values are medium-weight Geist Mono.
 

@@ -172,7 +172,7 @@ const ui = {
   cardTitle:
     "line-clamp-2 flex-1 text-[11px] font-semibold leading-[1.45] tracking-[-.12px] text-[#2c3a31] max-[720px]:text-[10px] max-[440px]:text-[11px]",
   price:
-    "flex-none rounded-[7px] border border-[#dce9de] bg-[#f2f7f2] px-[7px] py-[5px] text-[34px] font-bold tracking-[-.2px] text-[#346346] tabular-nums max-[720px]:px-[5px] max-[720px]:py-1 max-[440px]:mt-1.5 max-[440px]:inline-flex",
+    "flex-none rounded-[7px] border border-[#dce9de] bg-[#f2f7f2] px-[7px] py-[5px] text-[30px] font-bold tracking-[-.2px] text-[#346346] tabular-nums max-[720px]:px-[5px] max-[720px]:py-1 max-[440px]:mt-1.5 max-[440px]:inline-flex",
   cardDescription:
     "mt-[3px] line-clamp-2 text-[9px] leading-[1.45] text-[#7e8a81] max-[440px]:mt-[5px] max-[440px]:text-[8px]",
   cardFooter:
