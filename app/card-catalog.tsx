@@ -62,7 +62,7 @@ const ui = {
   brand:
     "mb-[39px] ml-[5px] mt-px inline-flex w-fit items-center gap-2.5 text-[#202b23] no-underline max-[1100px]:m-0 max-[1100px]:mb-[37px] max-[720px]:hidden",
   brandMark:
-    "grid size-[31px] place-items-center rounded-[10px] border border-[#dbe8de] bg-[#edf5ef] text-[#35684b]",
+    "grid size-[31px] place-items-center overflow-hidden rounded-[10px] border border-[#dbe8de] bg-[#edf5ef]",
   brandName: "text-[17px] font-bold tracking-[-0.7px] max-[1100px]:hidden",
   sidebarLabel:
     "mb-2.5 ml-[11px] text-[9px] font-bold tracking-[1.05px] text-[#929d95] max-[1100px]:hidden",
@@ -314,7 +314,7 @@ export default function CardCatalog({ cards }: { cards: CardRecord[] }) {
     <main className={ui.shell} data-theme={isDarkMode ? "dark" : "light"} ref={catalogRef}>
       <aside className={ui.sidebar}>
         <a className={ui.brand} href="#overview" aria-label="TGH home">
-          <span className={ui.brandMark} aria-hidden="true"><CollectionsBookmarkRounded className="size-[18px]" /></span>
+          <span className={ui.brandMark} aria-hidden="true"><Image src="/icon.svg" alt="" width={31} height={31} unoptimized priority /></span>
           <span className={ui.brandName}>TGH</span>
         </a>
 
