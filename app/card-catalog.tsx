@@ -7,8 +7,10 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import AutoAwesomeRounded from "@mui/icons-material/AutoAwesomeRounded";
 import CloudDoneRounded from "@mui/icons-material/CloudDoneRounded";
 import CollectionsBookmarkRounded from "@mui/icons-material/CollectionsBookmarkRounded";
+import DarkModeRounded from "@mui/icons-material/DarkModeRounded";
 import SearchRounded from "@mui/icons-material/SearchRounded";
 import SpaceDashboardRounded from "@mui/icons-material/SpaceDashboardRounded";
+import WbSunnyRounded from "@mui/icons-material/WbSunnyRounded";
 import type { CardRecord } from "./catalog-types";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -54,6 +56,8 @@ const ui = {
     "flex items-center gap-2.5 text-[11px] text-[#929d95] max-[440px]:gap-[7px] max-[440px]:text-[10px]",
   crumbCurrent: "font-semibold text-[#46534a]",
   topbarRight: "flex items-center gap-[11px] max-[440px]:gap-[7px]",
+  themeToggle:
+    "grid size-[34px] place-items-center rounded-lg border border-[#e4eae5] bg-white text-[#66746a] transition hover:bg-[#f5f8f5] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5b9169]",
   badge:
     "inline-flex min-h-[30px] items-center gap-[7px] rounded-lg border border-[#e4eae5] bg-white px-[9px] text-[10px] font-medium text-[#66746a] max-[440px]:min-h-7 max-[440px]:gap-[5px] max-[440px]:px-[7px] max-[440px]:text-[9px]",
   avatar:
@@ -165,6 +169,7 @@ export default function CardCatalog({ cards }: { cards: CardRecord[] }) {
   const [query, setQuery] = useState("");
   const [categoryFilter, setCategoryFilter] = useState("All categories");
   const [sortOrder, setSortOrder] = useState("featured");
+  const [isDarkMode, setIsDarkMode] = useState(false);
   const catalogRef = useRef<HTMLElement>(null);
 
   const categories = useMemo(
@@ -267,7 +272,7 @@ export default function CardCatalog({ cards }: { cards: CardRecord[] }) {
   }, [visibleCards]);
 
   return (
-    <main className={ui.shell} ref={catalogRef}>
+    <main className={ui.shell} data-theme={isDarkMode ? "dark" : "light"} ref={catalogRef}>
       <aside className={ui.sidebar}>
         <a className={ui.brand} href="#overview" aria-label="TGH home">
           <span className={ui.brandMark} aria-hidden="true"><CollectionsBookmarkRounded className="size-[18px]" /></span>
@@ -308,6 +313,15 @@ export default function CardCatalog({ cards }: { cards: CardRecord[] }) {
             <strong className={ui.crumbCurrent}>Card catalog</strong>
           </div>
           <div className={ui.topbarRight}>
+            <button
+              className={ui.themeToggle}
+              type="button"
+              aria-label={isDarkMode ? "Switch to light mode" : "Switch to dark mode"}
+              aria-pressed={isDarkMode}
+              onClick={() => setIsDarkMode((darkMode) => !darkMode)}
+            >
+              {isDarkMode ? <WbSunnyRounded className="size-[18px]" aria-hidden="true" /> : <DarkModeRounded className="size-[18px]" aria-hidden="true" />}
+            </button>
             <span className={ui.avatar} aria-hidden="true">S</span>
           </div>
         </header>

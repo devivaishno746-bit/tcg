@@ -4,3 +4,27 @@
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
+
+main[data-theme="dark"] {
+  color-scheme: dark;
+  background-color: #171e19 !important;
+  color: #e7eee8;
+}
+
+main[data-theme="dark"] [class*="bg-white"],
+main[data-theme="dark"] [class*="bg-[#"] {
+  background-color: #222b25 !important;
+  background-image: none;
+}
+
+main[data-theme="dark"] [class*="border-[#"] {
+  border-color: #354139 !important;
+}
+
+main[data-theme="dark"] [class*="text-[#"] {
+  color: #c3cec5 !important;
+}
+
+main[data-theme="dark"] input::placeholder {
+  color: #9aa79d;
+}
