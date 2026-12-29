@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import AutoAwesomeRounded from "@mui/icons-material/AutoAwesomeRounded";
@@ -19,6 +19,41 @@ const money = new Intl.NumberFormat("en-US", {
   style: "currency",
   currency: "USD",
 });
+
+const themeStorageKey = "tgh-theme";
+const themeChangeEvent = "tgh-theme-change";
+let fallbackThemeIsDark = false;
+
+function subscribeToTheme(onChange: () => void) {
+  window.addEventListener("storage", onChange);
+  window.addEventListener(themeChangeEvent, onChange);
+  return () => {
+    window.removeEventListener("storage", onChange);
+    window.removeEventListener(themeChangeEvent, onChange);
+  };
+}
+
+function getThemeSnapshot() {
+  try {
+    return window.localStorage.getItem(themeStorageKey) === "dark";
+  } catch {
+    return fallbackThemeIsDark;
+  }
+}
+
+function getServerThemeSnapshot() {
+  return false;
+}
+
+function setStoredTheme(isDarkMode: boolean) {
+  fallbackThemeIsDark = isDarkMode;
+  try {
+    window.localStorage.setItem(themeStorageKey, isDarkMode ? "dark" : "light");
+  } catch {
+    fallbackThemeIsDark = isDarkMode;
+  }
+  window.dispatchEvent(new Event(themeChangeEvent));
+}
 
 const ui = {
   shell: "flex min-h-screen bg-[#f5f7f5] text-[#202b23]",
@@ -169,7 +204,11 @@ export default function CardCatalog({ cards }: { cards: CardRecord[] }) {
   const [query, setQuery] = useState("");
   const [categoryFilter, setCategoryFilter] = useState("All categories");
   const [sortOrder, setSortOrder] = useState("featured");
-  const [isDarkMode, setIsDarkMode] = useState(false);
+  const isDarkMode = useSyncExternalStore(
+    subscribeToTheme,
+    getThemeSnapshot,
+    getServerThemeSnapshot,
+  );
   const catalogRef = useRef<HTMLElement>(null);
 
   const categories = useMemo(
@@ -318,7 +357,7 @@ export default function CardCatalog({ cards }: { cards: CardRecord[] }) {
               type="button"
               aria-label={isDarkMode ? "Switch to light mode" : "Switch to dark mode"}
               aria-pressed={isDarkMode}
-              onClick={() => setIsDarkMode((darkMode) => !darkMode)}
+              onClick={() => setStoredTheme(!isDarkMode)}
             >
               {isDarkMode ? <WbSunnyRounded className="size-[18px]" aria-hidden="true" /> : <DarkModeRounded className="size-[18px]" aria-hidden="true" />}
             </button>
@@ -506,7 +545,7 @@ function CardProductImage({
       ) : (
         <div className={ui.fallbackImage} role="img" aria-label={`${name} image unavailable`}>
           <span aria-hidden="true">{symbol}</span>
-          <small>Image unavailable</small>
+          <small className="text-[11px]">Image unavailable</small>
         </div>
       )}
       <span className={`${ui.finish} ${finish === "Foil" ? ui.foilFinish : ""}`} aria-label={`${finish} finish`}>
